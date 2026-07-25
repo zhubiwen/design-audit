@@ -1,0 +1,7 @@
+# Publish only what "files" in package.json allows (bin, lib, README).
+# This belt-and-suspenders keeps dev cruft out of the tarball.
+.DS_Store
+.git
+*.log
+design-audit-report.*
+design-audit.baseline.json
