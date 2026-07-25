@@ -29,11 +29,23 @@ those categories to `scoring.categoryWeights` (re-summing to 1) to switch them o
 The version check reads the installed version from `node_modules/<package>` and
 compares against the npm registry (`--no-version-check` skips the lookup).
 
+## Install
+
+```bash
+# straight from GitHub, no install:
+npx github:zhubiwen/design-audit --help
+
+# or install the binary globally:
+npm install -g github:zhubiwen/design-audit   # → `design-audit` on your PATH
+```
+
+Once published to npm this becomes `npx @biwen/design-audit`.
+
 ## Getting started in any repo
 
 ```bash
 cd your-frontend-repo
-npx /path/to/design-audit init   # or `design-audit init` once installed
+npx github:zhubiwen/design-audit init   # or `design-audit init` once installed
 ```
 
 `init` inspects the repo and writes `design-audit.config.mjs` with detected values:
@@ -283,10 +295,9 @@ baseline pick it up automatically. Categories are defined by the config's
 
 ## Distribution
 
-- **Local, no install:** `npx /path/to/design-audit`
-- **Global:** `npm install -g @biwen/design-audit` (or `npm link` from a checkout)
+- **GitHub (no install):** `npx github:zhubiwen/design-audit`
+- **Global:** `npm install -g github:zhubiwen/design-audit` (or `@biwen/design-audit` once on npm)
 - **npm:** `npm publish --access public` from this directory, then `npx @biwen/design-audit` anywhere
-- **GitHub:** push this directory as a repo, then `npx github:biwen/design-audit`
 
 ## Honest limitations
 
