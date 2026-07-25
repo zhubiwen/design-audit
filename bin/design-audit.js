@@ -95,6 +95,7 @@ if (positionals[0] === "init") {
     console.log(`  component map: ${Object.keys(detected.nativeElementMap).join(", ") || "none detected"}`);
     console.log(`  component roster: ${(detected.components ?? []).length} components (for the adoption metric)`);
     console.log(`  brand tokens: ${Object.keys(detected.brandHex).length} color(s) from CSS/SCSS/JS token definitions`);
+    console.log(`  approved scales: ${(detected.approvedSpacing ?? []).length} spacing, ${(detected.approvedFontSizes ?? []).length} font-size, ${(detected.approvedFontWeights ?? []).length} font-weight (review/fill from your theme)`);
     if (dsRoots.length && Object.keys(detected.nativeElementMap).length === 0) {
       console.log(`\nWARNING: no components matched the --ds source(s). Point --ds at the package root`);
       console.log(`that contains the component folders/files (for MUI: node_modules/@mui/material,`);
