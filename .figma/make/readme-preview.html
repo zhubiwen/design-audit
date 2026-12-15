@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>design-audit documentation</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      }
+      body {
+        margin: 0;
+        background: #f5f4ef;
+        color: #24231f;
+      }
+      main {
+        box-sizing: border-box;
+        width: min(100% - 32px, 920px);
+        min-height: 100vh;
+        margin: 0 auto;
+        padding: 64px 0;
+      }
+      pre {
+        margin: 0;
+        overflow-wrap: break-word;
+        white-space: pre-wrap;
+        font: inherit;
+        line-height: 1.6;
+      }
+      @media (prefers-color-scheme: dark) {
+        body {
+          background: #1d1d1b;
+          color: #f0efe9;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main><pre id="readme">Loading documentation…</pre></main>
+    <script>
+      fetch("/README.md")
+        .then((response) => {
+          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+          return response.text();
+        })
+        .then((text) => {
+          document.querySelector("#readme").textContent = text;
+        })
+        .catch((error) => {
+          document.querySelector("#readme").textContent =
+            `Unable to load README.md: ${error.message}`;
+        });
+    </script>
+  </body>
+</html>

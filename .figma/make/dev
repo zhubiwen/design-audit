@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+preview_dir="${TMPDIR:-/tmp}/figma-make-design-audit-preview"
+rm -rf "$preview_dir"
+mkdir -p "$preview_dir"
+cp README.md "$preview_dir/README.md"
+cp .figma/make/readme-preview.html "$preview_dir/index.html"
+
+exec python3 -m http.server "$PORT" --bind 0.0.0.0 --directory "$preview_dir"
