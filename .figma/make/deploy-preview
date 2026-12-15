@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+rm -rf dist
+mkdir -p dist
+cp README.md dist/README.md
+cp .figma/make/readme-preview.html dist/index.html
+
+figma make deploy-preview --build-dir dist
